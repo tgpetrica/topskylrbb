@@ -2,7 +2,7 @@
   "name": "LRBB D-ATIS",
   "id": "2ba1b44b-de3b-45d5-8995-892495e50520",
   "updateUrl": "https://raw.githubusercontent.com/tgpetrica/topskylrbb/refs/heads/main/LRBB/Plugins/vATIS%20Profile%20-%20ROM.json",
-  "updateSerial": 2026121101,
+  "updateSerial": 2026121102,
   "stations": [
     {
       "id": "1b564ca8-214b-49f9-a9cc-3ea734e6d37a",
@@ -2292,10 +2292,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -2431,21 +2431,21 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
         {
           "text": "08_OPS",
           "ordinal": 1,
-          "enabled": false
+          "enabled": true
         },
         {
           "text": "26_OPS",
           "ordinal": 2,
-          "enabled": true
+          "enabled": false
         },
         {
           "text": "08R_SRO",
@@ -2519,44 +2519,44 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 10,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 11,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 12,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 13,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
-          "enabled": true
-        },
-        {
           "text": "LVP_EXPECT",
-          "ordinal": 14,
+          "ordinal": 10,
           "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
-          "ordinal": 15,
+          "ordinal": 11,
           "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
           "enabled": true
         },
         {
-          "text": "NEW SID AND STAR PROCEDURES\r\nADVISE IF YOU DO NOT HAVE THE\r\nLATEST AIRAC ON FIRST CONTACT.",
-          "ordinal": 16,
+          "text": "ADVISE IF YOU DO NOT HAVE THE\r\nLATEST AIRAC ON FIRST CONTACT.",
+          "ordinal": 12,
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WET",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 14,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 15,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 15,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         }
       ],
@@ -4854,10 +4854,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -4969,9 +4969,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -5000,27 +5000,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 5,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
+          "text": "RWYCC 5/5/5 WET",
+          "ordinal": 10,
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 6,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -7331,10 +7331,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -7475,9 +7475,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -7517,27 +7517,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -9848,10 +9848,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -10000,9 +10000,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -10042,27 +10042,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -12372,10 +12372,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -12502,9 +12502,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -12550,27 +12550,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 3/3/3 WET",
           "ordinal": 11,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -14881,10 +14881,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -14994,9 +14994,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -15036,27 +15036,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -17367,10 +17367,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -17515,9 +17515,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -17557,27 +17557,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -19888,10 +19888,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -20119,9 +20119,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -20173,27 +20173,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 3/3/3 WET",
           "ordinal": 11,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WETSNOW",
           "ordinal": 12,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -22504,10 +22504,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -22653,9 +22653,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -22695,27 +22695,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
-          "enabled": true
-        },
-        {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
+          "text": "RWYCC 5/5/5 WET",
           "ordinal": 10,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
+          "enabled": true
+        },
+        {
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
@@ -25026,10 +25026,10 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "British Male (Oliver)",
+        "voice": "UK Male",
         "alternatingVoices": [
-          "British Male (Oliver)",
-          "British Female (Kate)"
+          "UK Male",
+          "UK Female"
         ],
         "speechRate": 180
       },
@@ -25165,9 +25165,9 @@
       ],
       "patterns": [
         {
-          "pattern": "RWYCC (\\d)/(\\d)/(\\d) (\\d+)/(\\d+)/(\\d+) ([^/]+)/([^/]+)/([^/\\s]+)",
-          "text": "RWYCC $1/$2/$3 $4/$5/$6 $7/$8/$9",
-          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. FIRST PART. $group($4) PERCENT. $7. SECOND PART. $group($5) PERCENT. $8. THIRD PART. $group($6) PERCENT. $9."
+          "pattern": "RWYCC (\\d)/(\\d)/(\\d) \\b([A-Za-z]+)\\b",
+          "text": "RWYCC $1 $2 $3 ALL PARTS 100 PCT $4",
+          "voice": "RUNWAY CONDITION CODE. $digits($1). $digits($2).  $digits($3). Downgraded. First part. *100 percent $4. Second part. *100 percent $4. Third part. *100 percent $4."
         }
       ],
       "airportConditionDefinitions": [
@@ -25201,27 +25201,27 @@
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 6,
-          "weatherCondition": "weather INCLUDES -SN AND weather EXCLUDES SHSN,+SN",
+          "text": "RWYCC 5/5/5 WET",
+          "ordinal": 10,
+          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WET/WET/WET",
-          "ordinal": 7,
-          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA",
+          "text": "RWYCC 3/3/3 WET",
+          "ordinal": 11,
+          "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 100/100/100 WETSNOW/WETSNOW/WETSNOW",
-          "ordinal": 8,
-          "weatherCondition": "weather INCLUDES SHSN,+SN,SN AND weather EXCLUDES -SN",
+          "text": "RWYCC 5/5/5 WETSNOW",
+          "ordinal": 12,
+          "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 5/5/5 100/100/100 WET/WET/WET",
-          "ordinal": 9,
-          "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ",
+          "text": "RWYCC 3/3/3 WETSNOW",
+          "ordinal": 13,
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
