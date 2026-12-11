@@ -2,7 +2,7 @@
   "name": "LRBB D-ATIS",
   "id": "2ba1b44b-de3b-45d5-8995-892495e50520",
   "updateUrl": "https://raw.githubusercontent.com/tgpetrica/topskylrbb/refs/heads/main/LRBB/Plugins/vATIS%20Profile%20-%20ROM.json",
-  "updateSerial": 2026111401,
+  "updateSerial": 2026121101,
   "stations": [
     {
       "id": "1b564ca8-214b-49f9-a9cc-3ea734e6d37a",
@@ -2128,7 +2128,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|314}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|314}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|314} HECTOPASCAL."
           }
         },
@@ -2292,12 +2292,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -2440,12 +2440,12 @@
         {
           "text": "08_OPS",
           "ordinal": 1,
-          "enabled": true
+          "enabled": false
         },
         {
           "text": "26_OPS",
           "ordinal": 2,
-          "enabled": false
+          "enabled": true
         },
         {
           "text": "08R_SRO",
@@ -4690,7 +4690,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|314}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|314}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|314} HECTOPASCAL."
           }
         },
@@ -4854,12 +4854,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -7167,7 +7167,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|1026}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|1026}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|1026} HECTOPASCAL."
           }
         },
@@ -7331,12 +7331,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -9684,7 +9684,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|341}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|341}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|341} HECTOPASCAL."
           }
         },
@@ -9848,12 +9848,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -12209,7 +12209,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|1764}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|1764}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|1764} HECTOPASCAL."
           }
         },
@@ -12358,7 +12358,7 @@
           "autoIncludeClosingStatement": true,
           "template": {
             "text": "",
-            "voice": "THIS WAS BRASOV ATIS INFORMATION {letter|word}."
+            "voice": "THIS WAS BRASHOV ATIS INFORMATION {letter|word}."
           }
         }
       },
@@ -12372,12 +12372,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -12492,7 +12492,7 @@
         {
           "variableName": "MET_REP_LRBV",
           "text": "MET REP LRBV",
-          "voice": "BRASOV ATIS INFORMATION"
+          "voice": "BRASHOV ATIS INFORMATION"
         },
         {
           "variableName": "DEP03_ARR21",
@@ -14717,7 +14717,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|1520}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|1520}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|1520} HECTOPASCAL."
           }
         },
@@ -14881,12 +14881,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -17203,7 +17203,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|963}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|963}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|963} HECTOPASCAL."
           }
         },
@@ -17367,12 +17367,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -19724,7 +19724,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|381}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|381}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|381} HECTOPASCAL."
           }
         },
@@ -19873,7 +19873,7 @@
           "autoIncludeClosingStatement": true,
           "template": {
             "text": "",
-            "voice": "THIS WAS CHISINAU ATIS INFORMATION {letter|word}."
+            "voice": "THIS WAS KISHINAU ATIS INFORMATION {letter|word}."
           }
         }
       },
@@ -19888,12 +19888,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -20104,7 +20104,7 @@
         {
           "variableName": "MET_REP_LUKK",
           "text": "MET REP LUKK",
-          "voice": "CHISINAU ATIS INFORMATION"
+          "voice": "KISHINAU ATIS INFORMATION"
         },
         {
           "variableName": "DEP26_ARR08",
@@ -22340,7 +22340,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|353}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|353}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|353} HECTOPASCAL."
           }
         },
@@ -22504,12 +22504,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -24862,7 +24862,7 @@
             }
           },
           "template": {
-            "text": "QNH{altimeter}HPA QFE{qfe|411}HPA",
+            "text": "QNH {altimeter}HPA QFE {qfe|411}HPA",
             "voice": "QNH {altimeter} HECTOPASCAL. QFE {qfe|411} HECTOPASCAL."
           }
         },
@@ -25011,7 +25011,7 @@
           "autoIncludeClosingStatement": true,
           "template": {
             "text": "",
-            "voice": "THIS WAS IASI ATIS INFORMATION {letter|word}."
+            "voice": "THIS WAS YASHY ATIS INFORMATION {letter|word}."
           }
         }
       },
@@ -25026,12 +25026,12 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "useWavPack": false,
-        "voice": "UK Female",
+        "voice": "British Male (Oliver)",
         "alternatingVoices": [
-          "UK Male",
-          "UK Female"
+          "British Male (Oliver)",
+          "British Female (Kate)"
         ],
-        "speechRate": 160
+        "speechRate": 180
       },
       "presets": [
         {
@@ -25155,7 +25155,7 @@
         {
           "variableName": "MET_REP_LRIA",
           "text": "MET REP LRIA",
-          "voice": "IASI ATIS INFORMATION"
+          "voice": "YASHY ATIS INFORMATION"
         },
         {
           "variableName": "DEP32_ARR14",
