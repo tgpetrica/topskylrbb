@@ -2,8 +2,8 @@
 ; AUTO-GENERATED FILE
 ; Source: sector builder by tgpetrica
 ; Changes made directly to this file will be lost during the next build.
-; Compiled at 2026-12-11T16:32:32
-//VERSION:2026121103
+; Compiled at 2026-12-11T16:37:48
+//VERSION:2026121104
 
 ; ===== 00-general/001-colors =====
 //COLORDEF:sectorborder:0:0:0
@@ -30,7 +30,7 @@ COLORDEF:grass:28:28:28
 COLORDEF:hangar:33:40:59
 //
 COLORDEF:ciz:153:153:153
-COLORDEF:shore:194:241:255
+COLORDEF:water:85:115:130
 
 ; ===== 00-general/002-override =====
 OVERRIDE_SCT_MAP:MISC
@@ -17173,7 +17173,7 @@ TEXT:LUKK:LUKK
 ; ===== 20-ACC/2014-BlackSea =====
 MAP:BLACK SEA SHORE
 FOLDER:ACC
-COLOR:shore
+COLOR:water
 ACTIVE:1
 LAYER:-100
 STYLE:Dot
