@@ -2,7 +2,7 @@
   "name": "LRBB D-ATIS",
   "id": "2ba1b44b-de3b-45d5-8995-892495e50520",
   "updateUrl": "https://raw.githubusercontent.com/tgpetrica/topskylrbb/refs/heads/main/LRBB/Plugins/vATIS%20Profile%20-%20ROM.json",
-  "updateSerial": 2026121102,
+  "updateSerial": 2026121801,
   "stations": [
     {
       "id": "1b564ca8-214b-49f9-a9cc-3ea734e6d37a",
@@ -2325,8 +2325,8 @@
         },
         {
           "variableName": "08R_INTXN_G",
-          "text": "WHEN RDU FOR PUSH OR STUP REP IF ABLE INTXN G FOR DEP. INTXN G AVLB RWY 2764 M.",
-          "voice": "WHEN READY FOR PUSHBACK OR STARTUP, REPORT IF ABLE INTXN *G FOR DEP. FROM INTXN *G, AVAILABLE RWY *2764 METERS."
+          "text": "REPORT IF ABLE G INTXN FOR DEP (TORA 2764M)",
+          "voice": "REPORT IF ABLE *G INTXN FOR DEP. TAKEOFF RWY AVAILABLE 2764 METERS."
         },
         {
           "variableName": "MET_REP_LROP",
@@ -2335,8 +2335,8 @@
         },
         {
           "variableName": "26L_INTXN_D",
-          "text": "WHEN RDY FOR PUSH OR STUP REP IF ABLE INTXN D FOR DEP. INTXN D AVLB RWY 2489M",
-          "voice": "WHEN READY FOR PUSHBACK OR STARTUP REPORT IF ABLE INTXN *D FOR DEP. FROM INTXN *D AVAILABLE RWY *2489 METERS. "
+          "text": "EXPECT DEP FROM D INTXN TORA 2489M ADVISE IF UNABLE",
+          "voice": "EXPECT DEP FROM *D INTXN. TAKEOFF RWY AVAILABLE 2489 METERS. ADVISE IF UNABLE."
         },
         {
           "variableName": "BIRDS",
@@ -2354,29 +2354,19 @@
           "voice": "clearance IS AVAILABLE VIA DCL OR PDC."
         },
         {
-          "variableName": "DCL_PDC_OFF",
-          "text": "DCL/PDC OFFLINE",
-          "voice": "DCL OR PDC IS OFFLINE."
-        },
-        {
           "variableName": "DEP_FREQ_APB",
-          "text": "AFTER DEP CONTACT APP FREQ 119.415.",
-          "voice": "AFTER DEPARTURE. CONTACT APP ON FREQ 119 DECIMAL 415."
+          "text": "DEP FREQ BUCHAREST APPROACH 119.415",
+          "voice": "DEP FREQ BUCHAREST APPROACH 119.415."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030. ",
-          "voice": "AFTER DEPARTURE. CONTACT RADAR ON FREQ 122 DECIMAL 030. "
-        },
-        {
-          "variableName": "HVY_ARR_DEP",
-          "text": "HEAVY ACFTS EXPECT THE N RWY FOR ARR/DEP",
-          "voice": "HEAVY AIRCRAFTS SHALL EXPECT THE NORTHERN RWY FOR ARR OR DEP."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEPARTURE FREQUENCY BUCHAREST RADAR 122 DECIMAL 030. "
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADVISORY FREQ 122.800",
-          "voice": "AFTER DEPARTURE. MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "ACDM",
@@ -2440,12 +2430,12 @@
         {
           "text": "08_OPS",
           "ordinal": 1,
-          "enabled": true
+          "enabled": false
         },
         {
           "text": "26_OPS",
           "ordinal": 2,
-          "enabled": false
+          "enabled": true
         },
         {
           "text": "08R_SRO",
@@ -2470,70 +2460,70 @@
       ],
       "notamDefinitions": [
         {
-          "text": "HVY_ARR_DEP",
+          "text": "BIRDS",
           "ordinal": 1,
           "enabled": false
         },
         {
-          "text": "BIRDS",
+          "text": "DCL_PDC_ON",
           "ordinal": 2,
           "enabled": false
         },
         {
-          "text": "DCL_PDC_ON",
+          "text": "ACDM",
           "ordinal": 3,
           "enabled": false
         },
         {
-          "text": "DCL_PDC_OFF",
-          "ordinal": 4,
-          "enabled": false
-        },
-        {
-          "text": "ACDM",
-          "ordinal": 5,
-          "enabled": false
-        },
-        {
           "text": "DEP_FREQ_APB",
-          "ordinal": 6,
+          "ordinal": 4,
           "onlineCondition": "LROP_APP OR LROP__APP",
           "enabled": true
         },
         {
           "text": "DEP_FREQ_RS",
-          "ordinal": 7,
+          "ordinal": 5,
           "onlineCondition": "(LRBB_CTR OR LRBB__CTR) AND NOT (LROP_APP OR LROP__APP)",
           "enabled": true
         },
         {
           "text": "DEP_FREQ_ADV",
-          "ordinal": 8,
+          "ordinal": 6,
           "onlineCondition": "NOT (LROP_APP OR LROP__APP OR LRBB_CTR OR LRBB__CTR)",
           "enabled": true
         },
         {
           "text": "WS_IN_APCH_FCST",
-          "ordinal": 9,
+          "ordinal": 7,
           "weatherCondition": "windspeed >= 25kt OR gust >= 25kt",
           "enabled": true
         },
         {
           "text": "LVP_EXPECT",
-          "ordinal": 10,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "ordinal": 8,
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
-          "ordinal": 11,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "ordinal": 9,
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         },
         {
-          "text": "ADVISE IF YOU DO NOT HAVE THE\r\nLATEST AIRAC ON FIRST CONTACT.",
-          "ordinal": 12,
+          "text": "ADVISE IF USING OUTDATED AIRAC ON FIRST CONTACT.",
+          "ordinal": 10,
           "enabled": true
+        },
+        {
+          "text": "26L_INTXN_D",
+          "ordinal": 11,
+          "enabled": false
+        },
+        {
+          "text": "08R_INTXN_G",
+          "ordinal": 12,
+          "enabled": false
         },
         {
           "text": "RWYCC 5/5/5 WET",
@@ -2555,7 +2545,7 @@
         },
         {
           "text": "RWYCC 3/3/3 WETSNOW",
-          "ordinal": 15,
+          "ordinal": 16,
           "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         }
@@ -4918,18 +4908,18 @@
         },
         {
           "variableName": "DEP_FREQ_APB",
-          "text": "AFTER DEP CONTACT APP FREQ 119.415",
-          "voice": "AFTER DEPARTURE. CONTACT APP ON FREQ 119 DECIMAL 415."
+          "text": "DEP FREQ BUCHAREST APPROACH 119.415",
+          "voice": "DEP FREQ BUCHAREST APPROACH 119.415."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEPARTURE. CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADVISORY FREQ 122.800",
-          "voice": "AFTER DEPARTURE. MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "WS_IN_APCH_FCST",
@@ -5026,13 +5016,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 9,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 10,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -7409,23 +7399,23 @@
         },
         {
           "variableName": "DEP_FREQ_APN",
-          "text": "AFTER DEP CONTACT APP FREQ 126.430",
-          "voice": "AFTER DEP. CONTACT APP ON FREQ 126 DECIMAL 430."
+          "text": "DEP FREQ NAPOCA APPROACH 126.430",
+          "voice": "DEP FREQ NAPOCA APPROACH 126.430."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP. CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_RW",
-          "text": "AFTER DEP CONTACT RADAR FREQ 125.765",
-          "voice": "AFTER DEP. CONTACT RADAR ON FREQ 125 DECIMAL 765."
+          "text": "DEP FREQ BUCHAREST RADAR 125.765",
+          "voice": "DEP FREQ BUCHAREST RADAR 125.765."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP. MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -7543,13 +7533,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 11,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 12,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -9944,23 +9934,23 @@
         },
         {
           "variableName": "DEP_FREQ_APA",
-          "text": "AFTER DEP CONTACT APP FREQ 123.530",
-          "voice": "AFTER DEP, CONTACT APP ON FREQ 123 DECIMAL 530."
+          "text": "DEP FREQ ARAD APPROACH 123.530",
+          "voice": "DEP FREQ ARAD APPROACH 123.530."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_RW",
-          "text": "AFTER DEP CONTACT RADAR FREQ 125.765",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 125 DECIMAL 765."
+          "text": "DEP FREQ RADAR FREQ 125.765",
+          "voice": "DEP FREQ RADAR FREQ 125.765."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADVISORY FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -10068,13 +10058,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 11,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 12,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -12446,13 +12436,13 @@
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER FL100 CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER PASSING FLIGHT LEVEL *100, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -12551,38 +12541,38 @@
         },
         {
           "text": "RWYCC 5/5/5 WET",
-          "ordinal": 10,
+          "ordinal": 8,
           "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
           "text": "RWYCC 3/3/3 WET",
-          "ordinal": 11,
+          "ordinal": 9,
           "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
           "text": "RWYCC 5/5/5 WETSNOW",
-          "ordinal": 12,
+          "ordinal": 10,
           "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
           "enabled": true
         },
         {
-          "text": "RWYCC 3/3/3 WETSNOW",
-          "ordinal": 13,
-          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
+          "text": "LVP_EXPECT",
+          "ordinal": 11,
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
-          "text": "LVP_EXPECT",
+          "text": "RWYCC 3/3/3 WETSNOW",
           "ordinal": 12,
-          "weatherCondition": "(RVR <= 800m OR visibility < 1500m OR ceiling <= 500ft)\r\nAND NOT (RVR < 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 13,
-          "weatherCondition": "RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -14938,23 +14928,23 @@
         },
         {
           "variableName": "DEP_FREQ_APN",
-          "text": "AFTER DEP CONTACT APP FREQ 126.430",
-          "voice": "AFTER DEP. CONTACT APP ON FREQ 126 DECIMAL 430."
+          "text": "DEP FREQ NAPOCA APPROACH 126.430",
+          "voice": "DEP FREQ NAPOCA APPROACH 126.430."
         },
         {
           "variableName": "DEP_FREQ_RW",
-          "text": "AFTER DEP CONTACT RADAR FREQ 125.765",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 125 DECIMAL 765."
+          "text": "DEP FREQ BUCHAREST RADAR 125.765",
+          "voice": "DEP FREQ BUCHAREST RADAR 125.765."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -15062,13 +15052,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 11,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 12,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -17449,23 +17439,23 @@
         },
         {
           "variableName": "DEP_FREQ_APN",
-          "text": "AFTER DEP CONTACT APP FREQ 126.430",
-          "voice": "AFTER DEP, CONTACT APP ON FREQ 126 DECIMAL 430."
+          "text": "DEP FREQ NAPOCA APPROACH 126.430",
+          "voice": "DEP FREQ NAPOCA APPROACH 126.430."
         },
         {
           "variableName": "DEP_FREQ_RW",
-          "text": "AFTER DEP CONTACT RADAR FREQ 125.765",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 125 DECIMAL 765."
+          "text": "DEP FREQ BUCHAREST RADAR 125.765",
+          "voice": "DEP FREQ BUCHAREST RADAR 125.765."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -17558,38 +17548,38 @@
         },
         {
           "text": "RWYCC 5/5/5 WET",
-          "ordinal": 10,
+          "ordinal": 7,
           "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
           "text": "RWYCC 3/3/3 WET",
-          "ordinal": 11,
+          "ordinal": 8,
           "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
+          "text": "LVP_EXPECT",
+          "ordinal": 9,
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
+          "enabled": true
+        },
+        {
           "text": "RWYCC 5/5/5 WETSNOW",
-          "ordinal": 12,
+          "ordinal": 10,
           "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
           "enabled": true
         },
         {
           "text": "RWYCC 3/3/3 WETSNOW",
-          "ordinal": 13,
-          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
-          "enabled": true
-        },
-        {
-          "text": "LVP_EXPECT",
           "ordinal": 11,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 12,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -20013,33 +20003,28 @@
         },
         {
           "variableName": "DEP_FREQ_APK",
-          "text": "AFTER DEP CONTACT APP FREQ 133.305",
-          "voice": "AFTER DEP, CONTACT APP ON FREQ 133 DECIMAL 305."
+          "text": "DEP FREQ CHISINAU APPROACH 133.305",
+          "voice": "DEP FREQ CHISINAU APPROACH 133.305."
         },
         {
           "variableName": "DEP_FREQ_UU",
-          "text": "AFTER DEP CONTACT RADAR FREQ 128.980",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 128 DECIMAL 980."
+          "text": "DEP FREQ CHISINAU CONTROL 128.980",
+          "voice": "DEP FREQ CHISINAU CONTROL 128.980."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR FREQ 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR FREQ 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "DEP_FREQ_RE",
-          "text": "AFTER DEP CONTACT RADAR FREQ 134.435",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 134 DECIMAL 435."
-        },
-        {
-          "variableName": "VOR_APP_ONREQ",
-          "text": "VOR APP AVLB ON REQ",
-          "voice": "VOR APP IS AVAILABLE ON PILOT REQUEST."
+          "text": "DEP FREQ BUCHAREST RADAR 134.435",
+          "voice": "DEP FREQ BUCHAREST RADAR 134.435."
         },
         {
           "variableName": "RWYS_09_27_INFO",
@@ -20174,38 +20159,43 @@
         },
         {
           "text": "RWYCC 5/5/5 WET",
-          "ordinal": 10,
+          "ordinal": 9,
           "weatherCondition": "weather INCLUDES -RA,RA,DZ,+DZ AND weather EXCLUDES +RA,SHRA,TSRA,-DZ,SN",
           "enabled": true
         },
         {
           "text": "RWYCC 3/3/3 WET",
-          "ordinal": 11,
+          "ordinal": 10,
           "weatherCondition": "weather INCLUDES TSRA,SHRA,+RA AND weather EXCLUDES SN",
           "enabled": true
         },
         {
           "text": "RWYCC 5/5/5 WETSNOW",
-          "ordinal": 12,
+          "ordinal": 11,
           "weatherCondition": "weather INCLUDES -SN,SN AND weather EXCLUDES SHSN,+SN",
           "enabled": true
         },
         {
           "text": "RWYCC 3/3/3 WETSNOW",
-          "ordinal": 13,
+          "ordinal": 12,
           "weatherCondition": "weather INCLUDES SHSN,+SN AND weather EXCLUDES -SN",
           "enabled": true
         },
         {
           "text": "LVP_EXPECT",
           "ordinal": 13,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 14,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
+          "enabled": true
+        },
+        {
+          "text": "ADVISE IF USING OUTDATED AIRAC ON FIRST CONTACT.",
+          "ordinal": 15,
           "enabled": true
         }
       ],
@@ -22587,23 +22577,23 @@
         },
         {
           "variableName": "DEP_FREQ_APC",
-          "text": "AFTER DEP CONTACT APP FREQ 122.905",
-          "voice": "AFTER DEP, CONTACT APP ON FREQ 133 DECIMAL 305."
+          "text": "DEP FREQ CONSTANTA APP 122.905",
+          "voice": "DEP FREQ CONSTANTA APP 122.905."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER DEP CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "DEP_FREQ_RE",
-          "text": "AFTER DEP CONTACT RADAR FREQ 134.435",
-          "voice": "AFTER DEP, CONTACT RADAR ON FREQ 134 DECIMAL 435."
+          "text": "DEP FREQ BUCHAREST RADAR 134.435",
+          "voice": "DEP FREQ BUCHAREST RADAR 134.435."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -22721,13 +22711,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 11,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 12,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
@@ -25104,18 +25094,18 @@
         },
         {
           "variableName": "DEP_FREQ_RE",
-          "text": "AFTER FL080 CONTACT RADAR FREQ 134.435",
-          "voice": "AFTER PASSING FLIGHT LEVEL 080, CONTACT RADAR ON FREQ 134 DECIMAL 435."
+          "text": "DEP FREQ BUCHAREST RADAR 134.435",
+          "voice": "DEP FREQ BUCHAREST RADAR 134.435."
         },
         {
           "variableName": "DEP_FREQ_RS",
-          "text": "AFTER FL080 CONTACT RADAR FREQ 122.030",
-          "voice": "AFTER PASSING FLIGHT LEVEL 080, CONTACT RADAR ON FREQ 122 DECIMAL 030."
+          "text": "DEP FREQ BUCHAREST RADAR 122.030",
+          "voice": "DEP FREQ BUCHAREST RADAR 122.030."
         },
         {
           "variableName": "DEP_FREQ_ADV",
-          "text": "AFTER DEP MONITOR ADV FREQ 122.800",
-          "voice": "AFTER DEP, MONITOR ADVISORY ON FREQ 122 DECIMAL 8."
+          "text": "DEP FREQ ADVISORY 122.800",
+          "voice": "DEP FREQ ADVISORY 122.800."
         },
         {
           "variableName": "LVP_IN_OPERATION",
@@ -25227,13 +25217,13 @@
         {
           "text": "LVP_EXPECT",
           "ordinal": 10,
-          "weatherCondition": "(RVR <= 800m OR visibility <= 1500m OR ceiling <= 500ft ) AND NOT (RVR <= 550m OR visibility <= 800m OR ceiling <= 200ft )",
+          "weatherCondition": "(RVR <= 800 OR visibility <= 1500 OR ceiling <= 500 OR trendceiling <= 500 OR trendvisibility <= 1500)\r\n\r\nAND NOT (RVR <= 550 OR visibility <= 800 OR ceiling <= 200 OR trendceiling <= 200 OR trendvisibility <= 800)",
           "enabled": true
         },
         {
           "text": "LVP_IN_OPERATION",
           "ordinal": 11,
-          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft)",
+          "weatherCondition": "(rvr <= 550m OR visibility <= 800m OR ceiling <= 200ft OR trendceiling <= 200ft OR trendvisibility <= 800m)",
           "enabled": true
         }
       ],
